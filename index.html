@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nova Market | AirPods Pro</title>
+
+<script src="https://www.paypal.com/sdk/js?client-id=AW86Ojm6vEdwDtQgmx7yQ1WzwleAkoNCuA4mbEkJi76KRTniF4SgSlY1kUU-iUOlOeUrkp02cP_0t0Fr&currency=EUR"></script>
+
+<style>
+:root{
+  --bg:#f5f5f7;
+  --text:#1d1d1f;
+  --card:#ffffff;
+  --accent:#0071e3;
+  --shadow:rgba(0,0,0,0.1);
+}
+body.dark{
+  --bg:#0d0d0f;
+  --text:#f5f5f7;
+  --card:#1c1c1e;
+  --accent:#0a84ff;
+  --shadow:rgba(0,0,0,0.4);
+}
+*{margin:0; padding:0; box-sizing:border-box; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;}
+body{background:var(--bg); color:var(--text); transition:.3s;}
+
+/* HEADER */
+header{
+  position:fixed; top:0; width:100%; padding:15px 40px;
+  display:flex; justify-content:space-between; align-items:center;
+  backdrop-filter:blur(15px); background:rgba(255,255,255,0.7); z-index:1000;
+  transition:.3s;
+}
+body.dark header{background:rgba(20,20,20,0.7);}
+.logo{font-weight:700; font-size:22px;}
+nav{display:flex; align-items:center; gap:20px;}
+button{cursor:pointer;}
+.toggle{padding:8px 14px; border-radius:20px; border:1px solid var(--text); background:none; color:var(--text); transition:.3s;}
+.cart-btn{background:none; border:none; font-size:18px; color:var(--text);}
+
+/* HERO */
+.hero{margin-top:100px; text-align:center; padding:80px 20px;}
+.hero h1{font-size:52px; font-weight:700;}
+.hero p{margin-top:15px; font-size:18px; opacity:.8;}
+.hero .sales{margin-top:10px; opacity:.7;}
+
+/* PRODUCT */
+.product{
+  max-width:1200px; margin:60px auto;
+  display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:60px; padding:20px;
+}
+.product img{width:400px; max-width:100%; border-radius:20px; box-shadow:0 15px 40px var(--shadow);}
+.card{
+  background:var(--card); padding:40px; border-radius:20px; box-shadow:0 15px 40px var(--shadow);
+  max-width:450px; transition:.3s; text-align:center;
+}
+.card:hover{transform:translateY(-5px);}
+.card h2{margin:20px 0;}
+.card h3{color:var(--accent); margin:20px 0;}
+.card button{background:var(--accent); color:white; border:none; padding:16px 32px; border-radius:30px; font-weight:700; transition:.3s;}
+.card button:hover{opacity:.85;}
+
+/* CART */
+.cart-sidebar{
+  position:fixed; right:-400px; top:0; width:350px; height:100%;
+  backdrop-filter: blur(20px); background: rgba(255,255,255,0.7);
+  box-shadow:-5px 0 20px var(--shadow); padding:30px; transition:right .4s ease; z-index:2000;
+  display:flex; flex-direction:column; border-radius:20px 0 0 20px; overflow-y:auto;
+}
+.cart-sidebar.open{right:0;}
+.cart-item{margin:20px 0; display:flex; justify-content:space-between; align-items:center;}
+.cart-item button{background:none; border:none; color:var(--accent); font-size:16px; cursor:pointer; transition:.2s;}
+.cart-item button:hover{transform:scale(1.2);}
+.checkout{margin-top:20px;}
+#paypal-button-container{margin-top:10px;}
+
+/* FEATURES */
+.features{padding:100px 20px; text-align:center;}
+.features h2{font-size:36px; margin-bottom:50px;}
+.grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:30px; max-width:1100px; margin:0 auto;}
+.feature{background:var(--card); padding:30px; border-radius:20px; box-shadow:0 10px 30px var(--shadow); transition:.3s;}
+.feature:hover{transform:translateY(-5px);}
+
+footer{text-align:center; padding:50px 20px; opacity:.7; font-size:14px;}
+
+@media(max-width:768px){.hero h1{font-size:36px;} .product{flex-direction:column;}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Nova Market</div>
+  <nav>
+    <button class="cart-btn" onclick="toggleCart()">🛒 <span id="cart-count">0</span></button>
+    <button class="toggle" onclick="toggleDark()">Modo Oscuro</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>AirPods Pro</h1>
+  <p>Cancelación activa • Audio espacial • Experiencia premium</p>
+  <p class="sales">🔥 <span id="sales">0</span> ventas hoy</p>
+</section>
+
+<section class="product">
+  <img src="https://store.storeimages.cdn-apple.com/4668/as-images.apple.com/is/MQD83?wid=1000&hei=1000&fmt=jpeg&qlt=95&.v=1660803972361" alt="AirPods Pro">
+  <div class="card">
+    <h2>AirPods Pro</h2>
+    <h3>€<span id="price">55</span></h3>
+    <button onclick="addToCart()">Añadir al carrito</button>
+    <p>Stock limitado: <span id="stock">20</span> unidades</p>
+  </div>
+</section>
+
+<section class="features">
+  <h2>Ventajas Nova Market</h2>
+  <div class="grid">
+    <div class="feature">
+      <h3>🚚 Envío 24-72h</h3>
+      <p>Rápido y seguro.</p>
+    </div>
+    <div class="feature">
+      <h3>🔒 Pago Seguro</h3>
+      <p>Checkout protegido con PayPal.</p>
+    </div>
+    <div class="feature">
+      <h3>⭐ Garantía</h3>
+      <p>Producto revisado y garantizado.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+© 2026 Nova Market — Todos los derechos reservados
+</footer>
+
+<div class="cart-sidebar" id="cart">
+  <h2>Tu Carrito</h2>
+  <div id="cart-items"></div>
+  <h3>Total: €<span id="total">0</span></h3>
+  <div class="checkout">
+    <div id="paypal-button-container"></div>
+  </div>
+</div>
+
+<script>
+// STOCK & CART
+let stock = 20;
+let cart = [];
+let price = 55;
+let sales = 124;
+
+function addToCart(){
+  if(stock <= 0){ alert("Producto agotado"); return; }
+  cart.push({name:"AirPods Pro", price:price});
+  stock--;
+  document.getElementById("stock").innerText = stock;
+  renderCart();
+}
+
+function removeItem(i){
+  stock++;
+  cart.splice(i,1);
+  document.getElementById("stock").innerText = stock;
+  renderCart();
+}
+
+function renderCart(){
+  const container = document.getElementById("cart-items");
+  container.innerHTML = "";
+  let total = 0;
+  cart.forEach((item, i) => {
+    total += item.price;
+    const div = document.createElement("div");
+    div.className = "cart-item";
+    div.innerHTML = `${item.name} €${item.price} <button onclick="removeItem(${i})">✕</button>`;
+    container.appendChild(div);
+  });
+  document.getElementById("total").innerText = total;
+  document.getElementById("cart-count").innerText = cart.length;
+}
+
+// Toggle cart
+function toggleCart(){ document.getElementById("cart").classList.toggle("open"); }
+function toggleDark(){ document.body.classList.toggle("dark"); }
+
+// PayPal Buttons
+paypal.Buttons({
+  style: { color:'blue', shape:'rect', label:'pay', height:40 },
+  createOrder: function(data, actions){
+    const total = cart.reduce((sum,i)=>sum+i.price,0);
+    if(total <= 0){ alert("Carrito vacío"); return; }
+    return actions.order.create({
+      purchase_units: [{ amount: { value: total.toFixed(2) } }]
+    });
+  },
+  onApprove: function(data, actions){
+    return actions.order.capture().then(function(details){
+      alert("Pago con PayPal completado ✅\nGracias, " + details.payer.name.given_name);
+      cart = [];
+      renderCart();
+      toggleCart();
+    });
+  }
+}).render('#paypal-button-container');
+
+// Ventas dinámicas
+setInterval(()=>{ sales++; document.getElementById("sales").innerText = sales; },15000);
+
+renderCart();
+</script>
+
+</body>
+</html>
